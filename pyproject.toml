@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wyrdstate"
+version = "0.1.0"
+description = "Agent State Serialization & Hot-Resume — the thread does not break"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Runa Gridweaver Freyjasdóttir", email = "runa@hrabanazviking.com"},
+]
+keywords = ["agent", "state", "serialization", "persistence", "resume", "ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Logging",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/hrabanazviking/wyrdstate"
+Repository = "https://github.com/hrabanazviking/wyrdstate"
+Documentation = "https://github.com/hrabanazviking/wyrdstate#readme"
+
+[tool.setuptools.packages.find]
+include = ["wyrdstate*"]
+
+[tool.setuptools.package-data]
+wyrdstate = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
